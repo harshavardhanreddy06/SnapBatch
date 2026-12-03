@@ -22,7 +22,7 @@ iconutil -c icns dist/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
 plutil -lint "$APP/Contents/Info.plist"
 codesign --force --sign - --timestamp=none "$APP"
 codesign --verify --strict --verbose=2 "$APP"
-lipo -verify_arch "$ARCH" "$APP/Contents/MacOS/SnapBatch"
+lipo "$APP/Contents/MacOS/SnapBatch" -verify_arch "$ARCH"
 mkdir -p dist/dmg-stage
 cp -R "$APP" dist/dmg-stage/
 ln -s /Applications dist/dmg-stage/Applications
